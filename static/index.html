@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusMind AI | Your Learning Companion</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #090d18;
+            --sidebar: #0d1322;
+            --panel: #151e30;
+            --border: rgba(255,255,255,0.09);
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --accent: #818cf8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .app {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 260px;
+            flex-shrink: 0;
+            background: var(--sidebar);
+            border-right: 1px solid var(--border);
+            padding: 25px 18px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .logo-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            background: linear-gradient(135deg,#6366f1,#a855f7);
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+        }
+
+        .logo h2 {
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #a5b4fc;
+        }
+
+        .new-chat {
+            padding: 13px;
+            border: 1px solid var(--border);
+            background: #171f33;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .new-chat:hover {
+            background: #263451;
+        }
+
+        .sidebar-section {
+            margin-top: 35px;
+            color: #64748b;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .feature {
+            padding: 13px 10px;
+            margin-top: 10px;
+            font-size: 13px;
+            color: #cbd5e1;
+            border-radius: 9px;
+        }
+
+        .feature:hover {
+            background: #182238;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 15px 8px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* MAIN */
+
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .topbar {
+            height: 72px;
+            flex-shrink: 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+        }
+
+        .topbar h3 {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .status {
+            font-size: 12px;
+            color: #4ade80;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #4ade80;
+            border-radius: 50%;
+        }
+
+        /* CHAT AREA */
+
+        .chat-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px 20px;
+            scroll-behavior: smooth;
+        }
+
+        .chat-content {
+            max-width: 820px;
+            margin: auto;
+        }
+
+        /* WELCOME */
+
+        .welcome {
+            text-align: center;
+            padding: 65px 10px 30px;
+        }
+
+        .welcome-icon {
+            width: 75px;
+            height: 75px;
+            margin: auto auto 25px;
+            border-radius: 24px;
+            display: grid;
+            place-items: center;
+            font-size: 35px;
+            background: linear-gradient(135deg,#312e81,#7c3aed);
+        }
+
+        .welcome h1 {
+            font-size: clamp(27px,4vw,38px);
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .gradient {
+            background: linear-gradient(90deg,#818cf8,#c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome p {
+            color: var(--muted);
+            margin-top: 15px;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        /* SUGGESTIONS */
+
+        .suggestions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+            margin: 35px auto;
+            max-width: 680px;
+        }
+
+        .suggestion {
+            text-align: left;
+            padding: 18px;
+            background: #111a2c;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            color: white;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .suggestion:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .suggestion strong {
+            font-size: 13px;
+            display: block;
+            margin-bottom: 7px;
+        }
+
+        .suggestion small {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* MESSAGES */
+
+        .message-row {
+            display: flex;
+            gap: 13px;
+            margin-bottom: 27px;
+            animation: appear .3s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .avatar {
+            width: 35px;
+            height: 35px;
+            flex-shrink: 0;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+        }
+
+        .user-avatar {
+            background: #334155;
+        }
+
+        .bot-avatar {
+            background: linear-gradient(135deg,#6366f1,#a855f7);
+        }
+
+        .message-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .message-name {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 9px;
+            font-weight: 600;
+        }
+
+        .message-text {
+            font-size: 14px;
+            line-height: 1.85;
+            color: #e2e8f0;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .copy-btn {
+            margin-top: 10px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: #94a3b8;
+            padding: 7px 11px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .copy-btn:hover {
+            color: white;
+            border-color: var(--accent);
+        }
+
+        /* INPUT */
+
+        .input-section {
+            padding: 15px 20px 23px;
+        }
+
+        .input-wrapper {
+            max-width: 820px;
+            margin: auto;
+        }
+
+        .input-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--panel);
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 9px 10px 9px 17px;
+        }
+
+        .input-box:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(129,140,248,.1);
+        }
+
+        input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            min-width: 0;
+        }
+
+        input::placeholder {
+            color: #64748b;
+        }
+
+        .send-btn {
+            width: 43px;
+            height: 43px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg,#6366f1,#8b5cf6);
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .send-btn:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .disclaimer {
+            text-align: center;
+            color: #64748b;
+            font-size: 10px;
+            margin-top: 12px;
+        }
+
+        @media(max-width:700px) {
+            .sidebar {
+                display: none;
+            }
+
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .chat-area {
+                padding: 20px 13px;
+            }
+
+            .welcome {
+                padding-top: 40px;
+            }
+
+            .suggestions {
+                grid-template-columns: 1fr;
+            }
+
+            .input-section {
+                padding: 10px 12px 17px;
+            }
+        }
+
+        /* MARKDOWN RESPONSE FORMATTING */
+
+        .message-text {
+            white-space: normal;
+        }
+
+        .message-text.user-message {
+            white-space: pre-wrap;
+        }
+
+        .message-text.bot-message h1,
+        .message-text.bot-message h2,
+        .message-text.bot-message h3,
+        .message-text.bot-message h4 {
+            color: #c4b5fd;
+            line-height: 1.4;
+            margin: 22px 0 11px;
+        }
+
+        .message-text.bot-message h1 {
+            font-size: 1.45rem;
+        }
+
+        .message-text.bot-message h2 {
+            font-size: 1.25rem;
+        }
+
+        .message-text.bot-message h3 {
+            font-size: 1.08rem;
+        }
+
+        .message-text.bot-message p {
+            margin: 10px 0;
+        }
+
+        .message-text.bot-message ul,
+        .message-text.bot-message ol {
+            padding-left: 25px;
+            margin: 12px 0;
+        }
+
+        .message-text.bot-message li {
+            margin: 7px 0;
+        }
+
+        .message-text.bot-message strong {
+            color: #ffffff;
+        }
+
+        .message-text.bot-message a {
+            color: #a5b4fc;
+            text-decoration: underline;
+            overflow-wrap: anywhere;
+        }
+
+        .message-text.bot-message blockquote {
+            border-left: 3px solid #818cf8;
+            margin: 14px 0;
+            padding: 8px 14px;
+            color: #cbd5e1;
+            background: rgba(129, 140, 248, 0.08);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .message-text.bot-message table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            display: block;
+            overflow-x: auto;
+        }
+
+        .message-text.bot-message th,
+        .message-text.bot-message td {
+            border: 1px solid #334155;
+            padding: 10px 12px;
+            text-align: left;
+            min-width: 100px;
+        }
+
+        .message-text.bot-message th {
+            background: #252e46;
+            color: #ffffff;
+        }
+
+        .message-text.bot-message tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .message-text.bot-message code {
+            background: #202b42;
+            padding: 3px 6px;
+            border-radius: 5px;
+            color: #c4b5fd;
+            font-family: Consolas, monospace;
+            font-size: 0.92em;
+        }
+
+        .message-text.bot-message pre {
+            background: #080e1b;
+            border: 1px solid var(--border);
+            padding: 16px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        .message-text.bot-message pre code {
+            background: transparent;
+            padding: 0;
+            color: #e2e8f0;
+            font-size: 13px;
+        }
+
+        .message-text.bot-message hr {
+            border: 0;
+            border-top: 1px solid var(--border);
+            margin: 18px 0;
+        }
+
+        .message-text.bot-message > :first-child {
+            margin-top: 0;
+        }
+
+        .message-text.bot-message > :last-child {
+            margin-bottom: 0;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">🎓</div>
+            <h2>Campus<span>Mind</span></h2>
+        </div>
+
+        <button class="new-chat" onclick="newChat()">
+            ＋ &nbsp; New Chat
+        </button>
+
+        <div class="sidebar-section">YOUR ASSISTANT</div>
+
+        <div class="feature">📚 &nbsp; Study Assistance</div>
+        <div class="feature">💻 &nbsp; Coding Help</div>
+        <div class="feature">🚀 &nbsp; Project Ideas</div>
+        <div class="feature">🎯 &nbsp; Career Guidance</div>
+
+        <div class="sidebar-bottom">
+            <strong>CampusMind AI</strong><br>
+            Your intelligent learning companion.<br>
+            Built for students, powered by AI.
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h3>AI Academic Assistant</h3>
+
+            <div class="status">
+                <span class="dot"></span>
+                AI Online
+            </div>
+        </header>
+
+        <section class="chat-area" id="chatArea">
+
+            <div class="chat-content" id="chatContent">
+
+                <div class="welcome" id="welcome">
+
+                    <div class="welcome-icon">🎓</div>
+
+                    <h1>
+                        Learn smarter with<br>
+                        <span class="gradient">CampusMind AI</span>
+                    </h1>
+
+                    <p>
+                        Your personal AI companion for academics, coding,
+                        <br>projects and career growth.
+                    </p>
+
+                    <div class="suggestions">
+
+                        <button class="suggestion"
+                            onclick="ask('Create a 7-day Python learning roadmap')">
+
+                            <strong>📚 Study Planner</strong>
+                            <small>Create a 7-day Python learning roadmap</small>
+
+                        </button>
+
+                        <button class="suggestion"
+                            onclick="ask('Explain Machine Learning with simple examples')">
+
+                            <strong>🧠 Learn Concepts</strong>
+                            <small>Understand complex topics easily</small>
+
+                        </button>
+
+                        <button class="suggestion"
+                            onclick="ask('Suggest innovative AI final year project ideas')">
+
+                            <strong>🚀 Project Ideas</strong>
+                            <small>Discover innovative AI projects</small>
+
+                        </button>
+
+                        <button class="suggestion"
+                            onclick="ask('Give me a roadmap to become an AI Engineer')">
+
+                            <strong>🎯 Career Growth</strong>
+                            <small>Plan your future in technology</small>
+
+                        </button>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="input-section">
+
+            <div class="input-wrapper">
+
+                <div class="input-box">
+
+                    <input
+                        id="message"
+                        type="text"
+                        placeholder="Message CampusMind AI..."
+                        autocomplete="off"
+                        onkeydown="if(event.key==='Enter') sendMessage()"
+                    >
+
+                    <button
+                        class="send-btn"
+                        id="sendBtn"
+                        onclick="sendMessage()">
+                        ➤
+                    </button>
+
+                </div>
+
+                <p class="disclaimer">
+                    CampusMind AI can make mistakes. Verify important information.
+                </p>
+
+            </div>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- Markdown parser + HTML sanitizer -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+<script>
+
+    // Convert Markdown from AI into safe formatted HTML.
+
+    function renderBotResponse(element, markdown) {
+
+        const rawText = String(markdown ?? "");
+
+        if (
+            typeof marked !== "undefined" &&
+            typeof DOMPurify !== "undefined"
+        ) {
+
+            const html = marked.parse(rawText, {
+                gfm: true,
+                breaks: false
+            });
+
+            element.innerHTML = DOMPurify.sanitize(html);
+
+        } else {
+
+            element.textContent = rawText;
+
+            console.warn(
+                "Markdown libraries did not load. Showing plain text."
+            );
+        }
+    }
+
+    // DOM ELEMENTS
+
+    const chatContent = document.getElementById("chatContent");
+    const chatArea = document.getElementById("chatArea");
+    const input = document.getElementById("message");
+    const sendBtn = document.getElementById("sendBtn");
+
+    // CONVERSATION MEMORY SESSION ID
+
+    function createSessionId() {
+
+        if (
+            window.crypto &&
+            typeof window.crypto.randomUUID === "function"
+        ) {
+            return window.crypto.randomUUID();
+        }
+
+        return "session-" +
+            Date.now() +
+            "-" +
+            Math.random().toString(16).slice(2);
+    }
+
+    let currentSessionId = createSessionId();
+
+    // SUGGESTION BUTTONS
+
+    function ask(text) {
+
+        input.value = text;
+
+        sendMessage();
+    }
+
+    // ADD CHAT MESSAGES
+
+    function addMessage(text, type) {
+
+        const row = document.createElement("div");
+
+        row.className = "message-row";
+
+        const avatar = document.createElement("div");
+
+        avatar.className = "avatar " +
+            (type === "user" ? "user-avatar" : "bot-avatar");
+
+        avatar.textContent =
+            type === "user" ? "👤" : "✦";
+
+        const body = document.createElement("div");
+
+        body.className = "message-body";
+
+        const name = document.createElement("div");
+
+        name.className = "message-name";
+
+        name.textContent =
+            type === "user" ? "You" : "CampusMind AI";
+
+        const content = document.createElement("div");
+
+        content.className = "message-text " +
+            (type === "user" ? "user-message" : "bot-message");
+
+        if (type === "bot") {
+
+            renderBotResponse(content, text);
+
+        } else {
+
+            content.textContent = text;
+        }
+
+        body.appendChild(name);
+
+        body.appendChild(content);
+
+        // COPY RESPONSE BUTTON
+
+        if (type === "bot") {
+
+            const copy = document.createElement("button");
+
+            copy.className = "copy-btn";
+
+            copy.textContent = "📋 Copy response";
+
+            copy.onclick = async () => {
+
+                try {
+
+                    await navigator.clipboard.writeText(
+                        content.textContent
+                    );
+
+                    copy.textContent = "✓ Copied!";
+
+                } catch (error) {
+
+                    copy.textContent = "Copy unavailable";
+
+                    console.error(error);
+                }
+            };
+
+            body.appendChild(copy);
+        }
+
+        row.appendChild(avatar);
+
+        row.appendChild(body);
+
+        chatContent.appendChild(row);
+
+        chatArea.scrollTop = chatArea.scrollHeight;
+
+        return content;
+    }
+
+    // SEND MESSAGE TO FASTAPI BACKEND
+
+    async function sendMessage() {
+
+        const message = input.value.trim();
+
+        if (!message || sendBtn.disabled) {
+            return;
+        }
+
+        const welcome = document.getElementById("welcome");
+
+        if (welcome) {
+            welcome.remove();
+        }
+
+        addMessage(message, "user");
+
+        input.value = "";
+
+        sendBtn.disabled = true;
+
+        const loading = addMessage("Thinking...", "bot");
+
+        try {
+
+            const response = await fetch("/chat", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    message: message,
+
+                    session_id: currentSessionId
+
+                })
+
+            });
+
+            let data;
+
+            try {
+
+                data = await response.json();
+
+            } catch {
+
+                throw new Error(
+                    "The server returned an invalid response."
+                );
+            }
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.detail ||
+                    data.error ||
+                    "Server error"
+                );
+            }
+
+            if (data.error) {
+
+                throw new Error(data.error);
+            }
+
+            renderBotResponse(
+                loading,
+                data.reply || "No response received."
+            );
+
+        } catch (error) {
+
+            loading.textContent =
+                "⚠️ Error: " + error.message;
+
+            console.error(
+                "CampusMind Error:",
+                error
+            );
+
+        } finally {
+
+            sendBtn.disabled = false;
+
+            input.focus();
+
+            chatArea.scrollTop = chatArea.scrollHeight;
+        }
+    }
+
+    // START A NEW CHAT
+
+    function newChat() {
+
+        // Generate a fresh session ID for every new chat.
+
+        currentSessionId = createSessionId();
+
+        chatContent.innerHTML = `
+
+            <div class="welcome" id="welcome">
+
+                <div class="welcome-icon">🎓</div>
+
+                <h1>
+                    Learn smarter with<br>
+                    <span class="gradient">CampusMind AI</span>
+                </h1>
+
+                <p>
+                    Your personal AI companion for academics, coding,
+                    <br>projects and career growth.
+                </p>
+
+                <div class="suggestions">
+
+                    <button class="suggestion"
+                        onclick="ask('Create a 7-day Python learning roadmap')">
+
+                        <strong>📚 Study Planner</strong>
+
+                        <small>
+                            Create a 7-day Python learning roadmap
+                        </small>
+
+                    </button>
+
+                    <button class="suggestion"
+                        onclick="ask('Explain Machine Learning with simple examples')">
+
+                        <strong>🧠 Learn Concepts</strong>
+
+                        <small>
+                            Understand complex topics easily
+                        </small>
+
+                    </button>
+
+                    <button class="suggestion"
+                        onclick="ask('Suggest innovative AI final year project ideas')">
+
+                        <strong>🚀 Project Ideas</strong>
+
+                        <small>
+                            Discover innovative AI projects
+                        </small>
+
+                    </button>
+
+                    <button class="suggestion"
+                        onclick="ask('Give me a roadmap to become an AI Engineer')">
+
+                        <strong>🎯 Career Growth</strong>
+
+                        <small>
+                            Plan your future in technology
+                        </small>
+
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+
+        input.value = "";
+
+        input.focus();
+
+        chatArea.scrollTop = 0;
+    }
+
+</script>
+
+</body>
+</html>
