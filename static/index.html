@@ -880,18 +880,19 @@
 
             });
 
+            const responseText = await response.text();
+
             let data;
 
-            try {
+              try {
+                   data = JSON.parse(responseText);
+                   } catch (error) {
+                    console.error("Invalid Server Response:", responseText);
 
-                data = await response.json();
-
-            } catch {
-
-                throw new Error(
-                    "The server returned an invalid response."
-                );
-            }
+                     throw new Error(
+                     "Server returned: " + responseText.substring(0, 150)
+                     );
+                  }
 
             if (!response.ok) {
 
