@@ -1,5 +1,9 @@
 # CampusMind AI 🎓
 
+🌐 **Live Demo:** https://campusmind-ai-qepc.onrender.com/app
+
+An AI-powered academic assistant for students.
+
 CampusMind AI is an AI-powered academic assistant designed to help students with studies, programming, projects, and career guidance.
 
 ## Features
